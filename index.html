@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#315b45">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Familienküche">
+  <title>Familienküche</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Familienküche</h1>
+    <p>Gemeinsam planen. Einfach kochen.</p>
+  </header>
+  <nav aria-label="Hauptnavigation">
+    <button data-view="home">Start</button>
+    <button data-view="recipes">Rezepte</button>
+    <button data-view="planner">Wochenplan</button>
+    <button data-view="shopping">Einkaufsliste</button>
+    <button data-view="settings">Mehr</button>
+  </nav>
+  <main>
+    <section id="home" class="view active">
+      <h2>Willkommen!</h2>
+      <p>Plant fünf Mittagessen von Montag bis Freitag.</p>
+      <button data-view="planner">Wochenplan öffnen</button>
+      <button data-view="recipes">Rezepte ansehen</button>
+      <div id="homeSummary" class="panel"></div>
+      <div class="panel">
+        <h3>Auf dem iPhone installieren</h3>
+        <p>In Safari öffnen, auf „Teilen“ tippen und „Zum Home-Bildschirm“ wählen.</p>
+      </div>
+    </section>
+    <section id="recipes" class="view">
+      <h2>Unsere Rezepte</h2>
+      <p>Bewertet mit 1–5 Sternen. Fünf Sterne bedeutet: gerne häufig.</p>
+      <div id="recipeCards" class="cards"></div>
+    </section>
+    <section id="detail" class="view">
+      <button class="back" data-view="recipes">← Zurück zu Rezepten</button>
+      <div id="detailHead"></div>
+      <div class="tiles">
+        <button id="showIngredients">🛒 Zutaten</button>
+        <button id="showMethod">👩‍🍳 Zubereitung</button>
+        <button id="showRating">⭐ Bewertung</button>
+      </div>
+      <div id="detailPanel" class="panel"></div>
+    </section>
+    <section id="planner" class="view">
+      <h2>Wochenplanung</h2>
+      <p>Fünf Mittagessen, Montag bis Freitag.</p>
+      <button id="generatePlan">🎲 Neuen Wochenplan erstellen</button>
+      <button id="clearPlan" class="secondary">Leeren</button>
+      <div id="planDays"></div>
+      <button id="makeShopping">Einkaufsliste erstellen</button>
+    </section>
+    <section id="shopping" class="view">
+      <h2>Einkaufsliste</h2>
+      <button id="copyShopping">Liste kopieren</button>
+      <button id="shareShopping">Teilen</button>
+      <button id="bringText">Bring!-Text kopieren</button>
+      <ul id="shoppingList"></ul>
+    </section>
+    <section id="settings" class="view">
+      <h2>Daten & Export</h2>
+      <div class="panel">
+        <h3>Kalender</h3>
+        <p>Bereitet fünf Termine für 13:00–14:00 Uhr vor. Ihr bestätigt den Import in eurem Kalender.</p>
+        <button id="exportCalendar">Wochenplan als .ics exportieren</button>
+      </div>
+      <div class="panel">
+        <h3>Datensicherung</h3>
+        <p>Rezepte, Bewertungen und Planung lokal sichern oder wiederherstellen.</p>
+        <button id="exportData">JSON-Sicherung herunterladen</button>
+        <label class="filelabel">Sicherung importieren<input type="file" id="importData" accept="application/json"></label>
+      </div>
+      <div class="panel">
+        <h3>Wichtiger Hinweis</h3>
+        <p>Diese Version speichert Daten lokal in diesem Browser. Gemeinsame Bearbeitung auf mehreren iPhones benötigt später eine geschützte gemeinsame Datenbank. Keine privaten Familiendaten in ein öffentliches GitHub-Repository laden.</p>
+      </div>
+    </section>
+  </main>
+  <footer>Familienküche · Für iPhone optimiert</footer>
+  <script src="js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Offline-Modus konnte nicht aktiviert werden:", err)));
+    }
+  </script>
+</body>
+</html>
